@@ -17,7 +17,7 @@ This file contains structured data about the staff member, such as their name, i
 
 ### Image Files
 
-Staff member images should be stored in the `images/` directory and named following this convention:
+Staff member images should be stored in the `images/` directory and named following this convention. They should be 1:1 aspect ratio centered on the subjects head. Prefer lossless image formats such as png, as the website will downscale as needed.
 
 ```
 images/firstName_lastName.jpg
