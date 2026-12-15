@@ -1,0 +1,19 @@
+# Runs the same checks as .github/workflows/validate.yml before each commit.
+# Set up with: pip install pre-commit && pre-commit install
+repos:
+  - repo: https://github.com/python-jsonschema/check-jsonschema
+    rev: 0.40.0
+    hooks:
+      - id: check-jsonschema
+        name: Validate staff files against schema
+        args: [--schemafile, schema/staff.schema.yaml]
+        files: ^[^/]+\.yml$
+  - repo: local
+    hooks:
+      - id: check-repo-rules
+        name: Check file names and image paths
+        entry: python scripts/check_repo_rules.py
+        language: python
+        additional_dependencies: [pyyaml]
+        files: ^([^/]+\.ya?ml|images/.*)$
+        pass_filenames: false

@@ -83,6 +83,43 @@ organizations:
   - osg
 ```
 
+## Validation
+
+Every push and pull request runs the [Validate staff data](.github/workflows/validate.yml) workflow. It runs two checks:
+
+- `schema/staff.schema.yaml` is a JSON Schema for one staff file. It lists every allowed field, which fields are required, and the allowed values for `status` and `organizations`. A field that is not in the schema fails the check.
+- `scripts/check_repo_rules.py` checks the rules a schema cannot see: file names follow `firstName_lastName.yml` and every `image` path points to a file that exists.
+
+### Run the checks locally
+
+With [uv](https://docs.astral.sh/uv/):
+
+```shell
+uvx check-jsonschema --schemafile schema/staff.schema.yaml *.yml
+uv run --with pyyaml python scripts/check_repo_rules.py
+```
+
+Or with pip:
+
+```shell
+pip install check-jsonschema pyyaml
+check-jsonschema --schemafile schema/staff.schema.yaml *.yml
+python scripts/check_repo_rules.py
+```
+
+Both commands print nothing but a success line when all files pass. Otherwise they list each file and the problem with it.
+
+### Run the checks before every commit
+
+The repository includes a [pre-commit](https://pre-commit.com/) configuration that runs the same checks on each commit. Set it up once per clone:
+
+```shell
+pip install pre-commit   # or: uv tool install pre-commit
+pre-commit install
+```
+
+After that, `git commit` stops and lists the problems if a staff file fails a check. To check every file without committing, run `pre-commit run --all-files`.
+
 ## Contribution Guidelines
 
 - Ensure all information is accurate and up-to-date.

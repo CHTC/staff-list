@@ -1,0 +1,49 @@
+# schema/staff.schema.yaml
+$schema: https://json-schema.org/draft/2020-12/schema
+type: object
+additionalProperties: false
+required: [name, image, title, institution, status, organizations]
+$defs:
+  orgOverride:
+    type: object
+    additionalProperties: false
+    properties:
+      title: {type: string}
+      website: {type: string, format: uri}
+      promoted: {const: true}
+      weight: {type: integer, minimum: 0}
+      description: {type: string}
+      status: {enum: [Leadership, Staff, Student, Past]}
+properties:
+  name: {type: string, minLength: 1}
+  image: {type: string, pattern: '^images/[a-z0-9_]+\.(png|jpe?g)$'}
+  title: {type: string}
+  website: {type: string, format: uri}
+  linkedinurl: {type: string, format: uri}
+  institution: {type: string}
+  promoted: {const: true}          # "only use if true"
+  weight: {type: integer, minimum: 0}
+  description: {type: string}
+  shortname: {type: string}
+  is_facilitator: {enum: [0, 1]}   # the CHTC site compares it to '1'
+  status: {enum: [Leadership, Staff, Student, Past]}
+  organizations:
+    type: array
+    uniqueItems: true
+    minItems: 1
+    items: {enum: [path, chtc, osg, pelican, fabaid]}
+  chtc: {$ref: '#/$defs/orgOverride'}
+  osg: {$ref: '#/$defs/orgOverride'}
+  pelican: {$ref: '#/$defs/orgOverride'}
+  path: {$ref: '#/$defs/orgOverride'}
+  fabaid: {$ref: '#/$defs/orgOverride'}
+  fellowship:
+    type: object
+    required: [year, name]
+    properties:
+      year: {type: integer}
+      name: {type: string}
+      description: {type: string}
+      mentor: {type: string}
+dependentRequired:
+  promoted: [weight]
