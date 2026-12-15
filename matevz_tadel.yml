@@ -3,7 +3,6 @@ institution: University of California San Diego
 title: Project Scientist
 name: Matevz Tadel
 status: Staff
-website: null
 pelican:
     weight: 10
 organizations: 

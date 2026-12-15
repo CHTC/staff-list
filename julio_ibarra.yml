@@ -1,6 +1,7 @@
 name: "Julio Ibarra"
 image: "images/julio_ibarra.jpg"
 title: "Institutional PI"
+status: Staff
 institution: "Florida International University"
 organizations: 
     - path
